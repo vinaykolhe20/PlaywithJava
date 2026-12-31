@@ -24,7 +24,7 @@ mvn exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install
 
 ## Configure the project
 
-Edit `config.local.properties` in the project root for local settings. It is ignored by Git, so credentials placed there are not added to normal commits. The same settings have safe defaults in `src/main/resources/config.properties`.
+`src/main/resources/config.properties` contains the public OrangeHRM demo login so a fresh GitHub checkout can run the suite without Jenkins credential bindings. These are demo-only credentials. Use `config.local.properties` for local overrides; that file is ignored by Git. Environment variables override both files.
 
 ```properties
 browser.headless=true
@@ -33,8 +33,8 @@ timeout.actionMs=10000
 timeout.navigationMs=30000
 app.baseUrl=https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
 output.screenshotPath=playwright-home.png
-login.username=
-login.password=
+login.username=Admin
+login.password=admin123
 ```
 
 Set `browser.headless=false` to show Chromium. The timeout values are milliseconds. The app and tests load the same settings. Environment variables override the properties file when present: `PLAYWRIGHT_BROWSER_HEADLESS`, `PLAYWRIGHT_BROWSER_SLOW_MO_MS`, `PLAYWRIGHT_TIMEOUT_ACTION_MS`, `PLAYWRIGHT_TIMEOUT_NAVIGATION_MS`, `PLAYWRIGHT_BASE_URL`, `PLAYWRIGHT_SCREENSHOT_PATH`, `PLAYWRIGHT_LOGIN_USERNAME`, and `PLAYWRIGHT_LOGIN_PASSWORD`.

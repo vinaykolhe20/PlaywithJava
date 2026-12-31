@@ -7,7 +7,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Properties;
 
-/** Loads safe defaults, local overrides, and environment overrides for the app and tests. */
+/** Loads demo defaults, local overrides, and environment overrides for the app and tests. */
 public final class AppConfig {
   private static final String DEFAULTS_RESOURCE = "/config.properties";
   private static final Path LOCAL_CONFIG = Paths.get("config.local.properties");

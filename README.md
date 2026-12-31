@@ -82,11 +82,12 @@ mvn compile exec:java -Dexec.args="--headless"
 
 - `src/main/java/example/App.java` — standalone browser demo
 - `src/main/resources/logback.xml` — console logging configuration
-- `src/main/resources/config.properties` — safe default configuration
+- `src/main/resources/config.properties` — public OrangeHRM demo defaults
 - `config.local.properties` — local browser, timeout, URL, and credential overrides (Git-ignored)
 - `src/main/java/example/AppConfig.java` — shared configuration loader
 - `src/test/java/example/PlaywrightTest.java` — Playwright TestNG test cases
 - `src/test/resources/testng.xml` — executable TestNG suite definition
+- `Jenkinsfile` — hourly Windows Jenkins pipeline with test and Allure publishing steps
 - `pom.xml` — Java dependencies and Maven test suite configuration
 
 Official Playwright Java guide: https://playwright.dev/java/docs/intro

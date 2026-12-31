@@ -10,4 +10,9 @@
       <class name="example.OrangeHrmTest" />
     </classes>
   </test>
+  <test name="Automation Exercise ecommerce journeys">
+    <classes>
+      <class name="example.AutomationExerciseTest" />
+    </classes>
+  </test>
 </suite>

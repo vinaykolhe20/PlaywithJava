@@ -47,9 +47,11 @@ The suite is configured in `src/test/resources/testng.xml`. Run all suite tests 
 mvn test
 ```
 
-The suite includes focused browser checks plus longer registration, todo-list, and two-step checkout journeys. These run against HTML fixtures created by each test, so no application server or public website is needed.
+The suite includes focused browser checks plus longer registration and checkout journeys. Local interaction fixtures run without an application server; the OrangeHRM and Automation Exercise scenarios use their public demo sites.
 
 The OrangeHRM suite logs in with the configured demo account, searches for deliberately nonexistent user and employee IDs, resets the filters, opens My Info, logs out, and checks invalid-login feedback. It only reads pages and submits searches; it does not create, edit, or delete HR records. Because it uses a public demo, its availability and seeded content can change.
+
+The Automation Exercise suite covers product search and cart totals, invalid-login feedback, and an end-to-end checkout. The checkout creates a uniquely named temporary demo account, checks the address and order review, submits synthetic card values, verifies the order confirmation, downloads the invoice under `target/automation-exercise-downloads`, and attempts to delete the temporary account. It does not use a real payment method. The site is public, so availability and behavior can change.
 
 The tests use `browser.headless` from `config.local.properties`; set it to `false` to show Chromium for the suite. The browser demo supports one-run command-line overrides:
 

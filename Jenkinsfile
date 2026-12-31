@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     triggers {
-        // Run once each hour at a stable, Jenkins-selected minute.
-        cron('H * * * *')
+        // Run every five minutes at stable, Jenkins-selected offsets.
+        cron('H/5 * * * *')
     }
 
     options {

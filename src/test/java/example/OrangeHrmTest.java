@@ -150,6 +150,34 @@ public class OrangeHrmTest {
     assertFalse(page.url().contains("/dashboard"));
   }
 
+  @Test(description = "signs in, opens Directory, verifies its search controls, and returns to Dashboard")
+  public void shouldNavigateDirectoryAndReturnToDashboard() {
+    Allure.epic("OrangeHRM");
+    Allure.feature("Directory navigation");
+    Allure.step("Sign in and open the employee directory");
+    login();
+
+    page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Directory")).click();
+    Locator directoryHeading = page.getByRole(AriaRole.HEADING,
+        new Page.GetByRoleOptions().setName("Directory"));
+    directoryHeading.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+    assertTrue(directoryHeading.isVisible());
+
+    Allure.step("Verify employee lookup controls are available");
+    Locator employeeName = page.locator("input[placeholder='Type for hints...']").first();
+    employeeName.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+    assertTrue(employeeName.isVisible());
+    assertTrue(page.getByRole(AriaRole.BUTTON,
+        new Page.GetByRoleOptions().setName("Search")).isVisible());
+
+    Allure.step("Return to Dashboard");
+    page.getByRole(AriaRole.LINK, new Page.GetByRoleOptions().setName("Dashboard")).click();
+    Locator dashboard = page.getByRole(AriaRole.HEADING,
+        new Page.GetByRoleOptions().setName("Dashboard"));
+    dashboard.waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+    assertTrue(dashboard.isVisible());
+  }
+
   private void login() {
     if (config.loginUsername().isEmpty() || config.loginPassword().isEmpty()) {
       throw new IllegalStateException("Set login.username and login.password in config.local.properties first");
